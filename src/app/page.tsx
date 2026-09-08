@@ -1,4 +1,3 @@
-import ContactForm from "@/components/ContactForm";
 import About from "@/components/sections/About";
 import Contact from "@/components/sections/Contact";
 import ExperienceTimeline from "@/components/sections/ExperienceTimeline";

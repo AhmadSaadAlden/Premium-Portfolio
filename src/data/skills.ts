@@ -1,7 +1,8 @@
 export interface Skill {
-    name : string
-    category : 'frontend' | 'stateAndLogic' | 'toolsAndWorkflow'
-    level : string // Advanced ot Expert
+  id ?: string
+  name : string
+  category : 'frontend' | 'stateAndLogic' | 'toolsAndWorkflow'
+  level ?: string // Advanced ot Expert
 }
 
 export const SKILLS_DATA: Skill[] = [
