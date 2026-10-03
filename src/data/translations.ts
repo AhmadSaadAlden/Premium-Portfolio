@@ -69,6 +69,7 @@ export interface TranslationDictionary {
             frontend: string
             stateAndLogic: string
             toolsAndWorkflow: string
+            backend: string
         },
     },
     projects: {
@@ -199,6 +200,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             categories: {
                 frontend: 'Front-End Development',
                 stateAndLogic: 'State & Architecture',
+                backend: 'Backend & Databases',
                 toolsAndWorkflow: 'Tools & Ecosystem',
             },
         },
@@ -332,6 +334,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             categories: {
                 frontend: 'تطوير الواجهات (Front-End)',
                 stateAndLogic: 'إدارة الحالة والمعمارية',
+                backend: 'تقنيات الباك إند وقواعد البيانات',
                 toolsAndWorkflow: 'الأدوات وبيئة العمل',
             },
         },

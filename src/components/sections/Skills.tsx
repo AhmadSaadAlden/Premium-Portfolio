@@ -3,7 +3,7 @@
 import { SKILLS_DATA } from "@/data/skills"
 import { translations } from "@/data/translations"
 import { useAppSelector } from "@/store/hooks"
-import { Code2, Cpu, Wrench } from "lucide-react"
+import { Code2, Cpu, Database, Wrench } from "lucide-react"
 import SectionHeader from "../SectionHeader"
 import MotionWrapper from "../motion/MotionWrapper"
 import SkillCard from "../SkillCard"
@@ -15,6 +15,7 @@ export default function Skills() {
   const categories = [
     { id: 'frontend', title: t.categories.frontend, icon: Code2 },
     { id: 'stateAndLogic', title: t.categories.stateAndLogic, icon: Cpu },
+    { id: 'backend', title: t.categories.backend, icon: Database },
     { id: 'toolsAndWorkflow', title: t.categories.toolsAndWorkflow, icon: Wrench },
   ]
 
@@ -31,7 +32,7 @@ export default function Skills() {
           </div>
         </MotionWrapper>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {categories.map((cat, idx) => {
             const categorySkills = SKILLS_DATA.filter((s) => s.category === cat.id)
 

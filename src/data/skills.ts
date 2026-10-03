@@ -1,7 +1,7 @@
 export interface Skill {
   id ?: string
   name : string
-  category : 'frontend' | 'stateAndLogic' | 'toolsAndWorkflow'
+  category : 'frontend' | 'stateAndLogic' | 'backend' | 'toolsAndWorkflow' 
   level ?: string // Advanced ot Expert
 }
 
@@ -19,10 +19,18 @@ export const SKILLS_DATA: Skill[] = [
   // State & Logic
   { name: 'Redux Toolkit', category: 'stateAndLogic', level: 'Advanced' },
   { name: 'RESTful APIs Integration', category: 'stateAndLogic', level: 'Advanced' },
+  { name: 'WebSocket (Real-time)', category: 'stateAndLogic', level: 'Intermediate' },
   { name: 'i18n & RTL/LTR Architecture', category: 'stateAndLogic', level: 'Expert' },
+
+  // Backend & Databases
+  { name: 'Next.js Route Handlers', category: 'backend', level: 'Advanced' },
+  { name: 'PostgreSQL', category: 'backend', level: 'Intermediate' },
+  { name: 'Prisma ORM', category: 'backend', level: 'Intermediate' },
 
   // Tools & Ecosystem
   { name: 'Git & GitHub', category: 'toolsAndWorkflow', level: 'Advanced' },
+  { name: 'Figma (UI/UX & Design)', category: 'toolsAndWorkflow', level: 'Advanced' },
+  { name: 'Postman (API Testing)', category: 'toolsAndWorkflow', level: 'Advanced' },
   { name: 'Vercel Deployment', category: 'toolsAndWorkflow', level: 'Advanced' },
   { name: 'VS Code & Web Dev Tools', category: 'toolsAndWorkflow', level: 'Expert' },
 ];
