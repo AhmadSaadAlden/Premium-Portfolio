@@ -1,0 +1,45 @@
+generator client {
+    provider = "prisma-client-js"
+
+}
+
+datasource db {
+    provider = "postgresql"
+    url = env("DATABASE_URL")
+}
+
+//Admin
+model Admin {
+    id String @id @default(uuid())
+    email String @unique
+    recoveryEmail   String?
+    password String
+    resetToken String?
+    resetTokenExpiry DateTime?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+// Skills
+model Skill {
+    id String @id @default(uuid())
+    name String
+    category String        // 'frontend' | 'stateAndLogic' | 'backend' | 'toolsAndWorkflow'
+    level String?          // 'Advanced', 'Expert', 'Intermediate', 'Beginner'
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+} 
+
+//Projects
+model Project{
+    id String @id @default(uuid())
+    title String
+    description String
+    image String?
+    tags String[]
+    liveUrl String?
+    githubUrl String?
+    featured Boolean @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}

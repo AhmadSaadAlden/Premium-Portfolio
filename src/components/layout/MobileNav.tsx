@@ -1,4 +1,4 @@
-import { Menu, ChevronRight, ChevronLeft } from 'lucide-react'
+import { Menu, ChevronRight, ChevronLeft, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '../ui/sheet'
 import { useState } from 'react'
@@ -7,6 +7,7 @@ import { useAppSelector } from '@/store/hooks'
 import { translations } from '@/data/translations'
 import LanguageSwitcher from '../features/language/LanguageSwitcher'
 import ThemeToogle from '../features/theme/ThemeToggle'
+import Link from 'next/link'
 
 export const MobileNav = () => {
     const [open, setOpen] = useState(false)
@@ -79,9 +80,19 @@ export const MobileNav = () => {
 
                 {/* Footer Controls Container */}
                 <div className='pt-5 border-t border-border/50 flex items-center justify-between bg-muted/30 p-3.5 rounded-2xl border border-border/30'>
-                    <span className='text-xs text-muted-foreground font-semibold px-1'>
-                        {mobileT.settings}
-                    </span>
+                    <div className='flex items-center gap-2'>
+                        <Link
+                            href="/login"
+                            onClick={() => setOpen(false)}
+                            className="w-9 h-9 rounded-full border border-border/60 bg-background/60 flex items-center justify-center text-foreground hover:text-primary transition-all"
+                            title="Admin Login"
+                        >
+                            <User className="w-4 h-4" />
+                        </Link>
+                        <span className='text-xs text-muted-foreground font-semibold px-1'>
+                            {mobileT.settings}
+                        </span>
+                    </div>
                     <div className='flex items-center gap-2'>
                         <LanguageSwitcher />
                         <ThemeToogle />    

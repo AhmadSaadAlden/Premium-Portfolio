@@ -1,8 +1,8 @@
-import Portfolio from '../../public/assest/images/projects/Portfolio.png'
-import Education from '../../public/assest/images/projects/education.png'
-import Eshop from '../../public/assest/images/projects/eshop.png'
-import Dashboard from '../../public/assest/images/projects/dashboard.png'
-import MediaTok from '../../public/assest/images/projects/mediaTok.png'
+import Portfolio from '../../public/assets/images/projects/Portfolio.png'
+import Education from '../../public/assets/images/projects/education.png'
+import Eshop from '../../public/assets/images/projects/eshop.png'
+import Dashboard from '../../public/assets/images/projects/dashboard.png'
+import MediaTok from '../../public/assets/images/projects/mediaTok.png'
 
 import { StaticImageData } from 'next/image';
 

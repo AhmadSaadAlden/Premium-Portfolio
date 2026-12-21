@@ -8,9 +8,12 @@ import { translations } from "@/data/translations"
 import { NAV_ITEMS } from "@/config/navigation"
 import { MobileNav } from "./MobileNav"
 import { useEffect, useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Lock, User } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 export default function Navbar() {
+  const pathname = usePathname()  
   const [isScrolled, setIsScrolled] = useState(false)
   const language = useAppSelector((state) => state.language.language)
   const t = translations[language].nav
@@ -23,6 +26,10 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
+  
+  if (pathname?.startsWith('/dashboard')) {
+    return null
+  }
 
   return (
     <header
@@ -42,8 +49,8 @@ export default function Navbar() {
         >
             {/* Logo / Brand */}
             <div className="flex items-center gap-3">
-                <a
-                    href="#"
+                <Link
+                    href="/"
                     className="group flex items-center gap-2.5 text-foreground transition-all duration-300"
                 >
                     <span className="relative flex h-3 w-3">
@@ -56,7 +63,7 @@ export default function Navbar() {
                             .dev
                         </span>
                     </span>
-                </a>
+                </Link>
             </div>
 
             {/* Desktop Navigation Links - Floating Capsule */}
@@ -80,7 +87,21 @@ export default function Navbar() {
                 <div className="hidden md:flex items-center gap-3">
                     <LanguageSwitcher />
                     <ThemeToogle />
-                    
+
+                    {/* Admin Login Button */}
+                    <Link
+                        href="/login"
+                        className={cn(
+                            "rounded-full border border-border/60 bg-background/60",
+                            "flex items-center justify-center",
+                            "backdrop-blur-xl w-9 h-9",
+                            "hover:bg-primary/10 hover:border-primary/40 hover:scale-105",
+                            "transition-all duration-300 cursor-pointer shadow-sm text-foreground hover:text-primary"
+                        )}
+                        title={language === 'ar' ? "دخول لوحة التحكم" : "Admin Login"}
+                    >
+                        <User className="w-4 h-4" />
+                    </Link>
                     {/* CTA Button */}
                     <a
                         href="#contact"

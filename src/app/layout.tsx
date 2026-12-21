@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 import ThemeProvider from "@/components/features/theme/ThemeProvider";
 import MainLayout from "@/components/layout/MainLayout";
 import LanguageProvider from "@/components/features/language/LanguageProvider";
- 
+import { Toaster } from "sonner"
+
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 // رابط موقعك على Vercel
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     siteName: 'Ahmad Saad Alden Portfolio',
     images: [
       {
-        url: '/og-image.jpg' , // الصورة الموجودة في مجلد public
+        url: '/assets/images/profile.png' , // الصورة الموجودة في مجلد public
         width: 1200,
         height: 630,
         alt: 'Ahmad Saad Alden Portfolio Preview',
@@ -60,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Ahmad Saad Alden | Front-End Engineer',
     description: 'High-performance portfolio showcasing modern web engineering projects and expertise.',
-    images: ['/og-image.png'],
+    images: ['/assets/images/profile.png'],
   },
 };
 
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <LanguageProvider>
               <MainLayout>
                 {children}
+                <Toaster richColors position="top-center" />
               </MainLayout>
             </LanguageProvider>
           </ThemeProvider>

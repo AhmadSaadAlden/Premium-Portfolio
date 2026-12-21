@@ -1,17 +1,17 @@
 'use client'
-
-import { SKILLS_DATA } from "@/data/skills"
 import { translations } from "@/data/translations"
 import { useAppSelector } from "@/store/hooks"
 import { Code2, Cpu, Database, Wrench } from "lucide-react"
 import SectionHeader from "../SectionHeader"
 import MotionWrapper from "../motion/MotionWrapper"
+
+import { useSkills } from "@/hooks/useSkills"
 import SkillCard from "../SkillCard"
 
 export default function Skills() {
   const language = useAppSelector(state => state.language.language)
   const t = translations[language].skills
-
+  const {loading, error, skills} = useSkills()
   const categories = [
     { id: 'frontend', title: t.categories.frontend, icon: Code2 },
     { id: 'stateAndLogic', title: t.categories.stateAndLogic, icon: Cpu },
@@ -32,20 +32,31 @@ export default function Skills() {
           </div>
         </MotionWrapper>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((cat, idx) => {
-            const categorySkills = SKILLS_DATA.filter((s) => s.category === cat.id)
-
-            return (
-              <MotionWrapper key={cat.id} direction="up" delay={0.2 + idx * 0.15} scale={true}>
-                <SkillCard
-                  category={cat}
-                  skills={categorySkills}
-                />
-              </MotionWrapper>
+        { 
+          error && !loading
+          ?
+            (
+              <div className="text-center py-10 text-sm text-destructive">
+                {error}
+              </div>
             )
-          })}
-        </div>
+          :
+            (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {categories.map((cat, idx) => {
+                  const categorySkills = loading ? [] : skills.filter((s) => s.category === cat.id)
+                  return (
+                    <MotionWrapper key={cat.id} direction="up" delay={0.2 + idx * 0.15} scale={true}>
+                      <SkillCard
+                        category={cat}
+                        skills={categorySkills}
+                      />
+                    </MotionWrapper>
+                  )
+                })}
+              </div>
+            )
+        }
       </div>
     </section>
   )

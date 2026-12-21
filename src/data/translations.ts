@@ -78,6 +78,7 @@ export interface TranslationDictionary {
       subtitle: string
       viewCode: string
       liveDemo: string
+      featuredBadge: string
       details: {
         project1Title: string
         project1Desc: string
@@ -122,6 +123,51 @@ export interface TranslationDictionary {
       rights: string
       name: string
     },
+
+    //--------------- Dashboard----------------------------------------------
+    auth: {
+        loginTitle: string
+        loginSubtitle: string
+        loginDescription: string
+        emailLabel: string
+        emailPlaceholder: string
+        passwordLabel: string
+        passwordPlaceholder: string
+        submitButton: string
+        loadingButton: string
+        emailRequired: string
+        invalidEmail: string
+        passwordMin: string
+        resetPassword: string
+        // Reset Password Page
+        forgotPassword: {
+                requestTitle: string
+                requestSubtitle: string
+                requestDescription: string
+                sendCodeButton: string
+                
+                verifyTitle: string
+                verifySubtitle: string
+                verifyDescription: string
+                tokenLabel: string
+                tokenPlaceholder: string
+                verifyButton: string
+                
+                resetTitle: string
+                resetSubtitle: string
+                resetDescription: string
+                newPasswordLabel: string
+                confirmPasswordLabel: string
+                passwordPlaceholder: string
+                resetButton: string
+
+                backToLogin: string
+                changeEmail: string
+                sending: string
+                verifying: string
+                updating: string
+            }
+    },
 }
 
 export const translations : Record<Language, TranslationDictionary> = {
@@ -154,7 +200,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             title: 'About Me',
             subtitle: 'Passionate about building seamless, highly performant user interfaces',
             bioParagraph1:
-                "I'm Ahmad, an IT Engineer and Front-End Developer with a strong passion for designing and developing modern, scalable web applications. My focus is on writing clean, maintainable code while delivering exceptional user experiences.",
+                "I'm Ahmad, an IT Engineer and Front-End Developer passionate about building modern, scalable web applications with clean, maintainable code and strong user experiences. I also work as an instructor at KnowHow Academy across three tracks, including Front-End Development.",
             bioParagraph2:
                 'I specialize in the React and Next.js ecosystem, pairing them with Tailwind CSS for styling and Redux Toolkit for complex state management, always adhering to seamless multi-language (RTL/LTR) and dark/light theme support.',
             stats: {
@@ -211,6 +257,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             subtitle: 'A selection of modern web applications and solutions I have built',
             viewCode: 'Source Code',
             liveDemo: 'Live Demo',
+            featuredBadge : 'Featured',
             details: {
                 project1Title: 'Premium Portfolio Website',
                 project1Desc: 'A highly responsive, clean-architecture application with full i18n support and theme persistence.',
@@ -257,7 +304,53 @@ export const translations : Record<Language, TranslationDictionary> = {
             rights: 'All rights reserved.',
             name: 'Ahmad Saad Alden'
         },
+
+        //----------------------------Dashboard----------------------------------------------------
+        auth: {
+            loginTitle: 'Admin Login',
+            loginSubtitle: 'Dashboard Access',
+            loginDescription: 'Enter your credentials to access the management dashboard.',
+            emailLabel: 'Email Address',
+            emailPlaceholder: 'name@example.com',
+            passwordLabel: 'Password',
+            passwordPlaceholder: '••••••••',
+            submitButton: 'Access Dashboard',
+            loadingButton: 'Logging in...',
+            emailRequired: 'Email is required',
+            invalidEmail: 'Invalid email address',
+            passwordMin: 'Password must be at least 6 characters',
+            resetPassword: 'Forget Password',
+            //Reset Password Pages
+            forgotPassword: {
+                requestTitle: 'Forgot Password?',
+                requestSubtitle: 'Recovery',
+                requestDescription: 'Enter your registered email and we will send you a verification code.',
+                sendCodeButton: 'Send Verification Code',
+                
+                verifyTitle: 'Verify Code',
+                verifySubtitle: 'Confirmation',
+                verifyDescription: 'A verification code has been sent to your email. Please enter it below.',
+                tokenLabel: 'Verification Code (6 digits)',
+                tokenPlaceholder: '123456',
+                verifyButton: 'Verify Code',
+                
+                resetTitle: 'Reset Password',
+                resetSubtitle: 'New Credentials',
+                resetDescription: 'Create a secure new password for your account.',
+                newPasswordLabel: 'New Password',
+                confirmPasswordLabel: 'Confirm New Password',
+                passwordPlaceholder: '••••••••',
+                resetButton: 'Change Password',
+
+                backToLogin: 'Back to Login',
+                changeEmail: 'Change Email',
+                sending: 'Sending code...',
+                verifying: 'Verifying...',
+                updating: 'Updating...',
+            }
+        },
     },
+    
     /**------------------ */
     ar : {
         nav : {
@@ -288,7 +381,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             title: 'عنّي',
             subtitle: 'شغف ببناء واجهات مستخدم متكاملة وعالية الأداء',
             bioParagraph1:
-                'أنا أحمد، مهندس تقنية معلومات ومطور واجهات أمامية، أمتلك شغفاً كبيراً بتصميم وبناء تطبيقات الويب الحديثة والسهلة الاستخدام. أركز على كتابة كود نظيف، قابل للتوسع، ومراعاة أفضل معايير تجربة المستخدم (UX) وأداء المواقع.',
+                'أنا أحمد، مهندس تقنية معلومات ومطور واجهات أمامية، أمتلك شغفاً كبيراً بتصميم وبناء تطبيقات الويب الحديثة والسهلة الاستخدام، كما أعمل مدرباً في KnowHow Academy ضمن ثلاثة اختصاصات من بينها Front-End Development. أركز على كتابة كود نظيف قابل للتوسع مع مراعاة تجربة المستخدم (UX) وأداء المواقع.',
             bioParagraph2:
                 'أتخصص في تقنيات النظام البيئي لـ React و Next.js مع استخدام Tailwind CSS للتنسيقات وسلسلة أدوات Redux لإدارة الحالات المعقدة، مع الحرص الدائم على دعم متعدد اللغات (RTL/LTR) وأنظمة الألوان المظلمة والفاتحة.',
             stats: {
@@ -345,6 +438,7 @@ export const translations : Record<Language, TranslationDictionary> = {
             subtitle: 'نماذج من الأعمال والتطبيقات التي قمت بتطويرها بأحدث التقنيات',
             viewCode: 'الكود المصدري',
             liveDemo: 'معاينة حية',
+            featuredBadge: 'مميز',
             details: {
                 project1Title: 'موقع معرض الأعمال الشخصي',
                 project1Desc: 'تطبيق ويب بمعمارية حديثة يدعم نظام اللغات المزدوج وتغيير المظهر مع إدارة كاملة للحالات.',
@@ -391,5 +485,51 @@ export const translations : Record<Language, TranslationDictionary> = {
             rights: 'جميع الحقوق محفوظة.',
             name: 'احمد سعد الدين'
         },
+
+        //------------------------------Dashboard--------------------------------------------
+        auth: {
+            loginTitle: 'تسجيل الدخول',
+            loginSubtitle: 'للإدارة',
+            loginDescription: 'قم بإدخال بيانات الاعتماد الخاصة بك للوصول إلى لوحة التحكم',
+            emailLabel: 'البريد الإلكتروني',
+            emailPlaceholder: 'name@example.com',
+            passwordLabel: 'كلمة المرور',
+            passwordPlaceholder: '••••••••',
+            submitButton: 'دخول لوحة التحكم',
+            loadingButton: 'جاري تسجيل الدخول...',
+            emailRequired: 'البريد الإلكتروني مطلوب',
+            invalidEmail: 'صيغة البريد الإلكتروني غير صحيحة',
+            passwordMin: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل',
+            resetPassword: 'نسيت كلمة المرور',
+            //Reset Password Page
+            forgotPassword: {
+                requestTitle: 'نسيت كلمة السر؟',
+                requestSubtitle: 'استعادة',
+                requestDescription: 'أدخل بريدك الإلكتروني المسجل وسنرسل لك رمز التحقق.',
+                sendCodeButton: 'إرسال رمز التحقق',
+                
+                verifyTitle: 'إدخال رمز التحقق',
+                verifySubtitle: 'تأكيد',
+                verifyDescription: 'تم إرسال رمز التحقق إلى بريدك الإلكتروني. يرجى إدخاله أدناه.',
+                tokenLabel: 'رمز التحقق (6 أرقام)',
+                tokenPlaceholder: '123456',
+                verifyButton: 'التحقق من الرمز',
+                
+                resetTitle: 'تعيين كلمة سر جديدة',
+                resetSubtitle: 'تحديث',
+                resetDescription: 'أنشئ كلمة سر جديدة وقوية لحسابك.',
+                newPasswordLabel: 'كلمة السر الجديدة',
+                confirmPasswordLabel: 'تأكيد كلمة السر الجديدة',
+                passwordPlaceholder: '••••••••',
+                resetButton: 'تغيير كلمة السر',
+
+                backToLogin: 'العودة لتسجيل الدخول',
+                changeEmail: 'تغيير البريد الإلكتروني',
+                sending: 'جاري الإرسال...',
+                verifying: 'جاري التحقق...',
+                updating: 'جاري التحديث...',
+            }
+
+        }
     }
 }

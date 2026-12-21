@@ -6,14 +6,29 @@ import { useAppSelector } from "@/store/hooks"
 import { Award, CheckCircle, Code } from "lucide-react"
 import SectionHeader from "../SectionHeader"
 import MotionWrapper from "../motion/MotionWrapper"
+import { useSkills } from "@/hooks/useSkills"
+import { useProjects } from "@/hooks/useProjects"
 
 export default function About () {
     const language = useAppSelector(state => state.language.language)
     const t = translations[language].about
+    const {skills, loading: skillLoading} = useSkills()
+    const {projects, loading: projectLoading} = useProjects()
     const stats = [
-        {icon : Code, value : '+3', label : t.stats.experience},
-        {icon : Award, value : '+4', label : t.stats.projects},
-        {icon : CheckCircle, value : '+17', label : t.stats.techStack},
+        {   
+            icon : Code, 
+            value : '+3', 
+            label : t.stats.experience
+        },
+        {   
+            icon : Award,
+            value : projectLoading ? '+4' : `+${projects.length}`,
+            label : t.stats.projects
+        },
+        {   icon : CheckCircle, 
+            value : skillLoading ? '+17' : `+${skills.length}`, 
+            label : t.stats.techStack
+        },
     ]
 
     return (

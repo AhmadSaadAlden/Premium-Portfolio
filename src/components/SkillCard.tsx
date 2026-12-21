@@ -3,7 +3,8 @@
 import { MouseEvent, useState } from "react"
 import { LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { Skill } from "@/data/skills"
+import { Skill } from "@/types/skill"
+
 
 interface SkillCardProps {
   category: {

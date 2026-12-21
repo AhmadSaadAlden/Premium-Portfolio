@@ -1,13 +1,13 @@
 'use client'
 
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { translations } from "@/data/translations"
 import { cn } from "@/lib/utils"
 import { useAppSelector } from "@/store/hooks"
 import { ArrowLeft, ArrowRight, Code2, Download, Sparkles } from "lucide-react"
 import Image from "next/image"
-import profileImage from "../../../public/assest/images/profile.png"
+import profileImage from "../../../public/assets/images/profile.png"
 import MotionWrapper from "../motion/MotionWrapper"
 
 export default function Hero() {
@@ -104,40 +104,44 @@ export default function Hero() {
                 {/* Action Buttons */}
                 <MotionWrapper direction="up" delay={0.5}>
                     <div className="flex flex-col sm:flex-row items-center gap-4 pt-2 w-full sm:w-auto">
-                        <Button 
-                            asChild 
-                            size="lg" 
-                            className="w-full sm:w-auto rounded-full px-8 shadow-lg shadow-primary/25 gap-2 cursor-pointer"
+                        <a
+                            href="#projects"
+                            className={cn(
+                            buttonVariants({ variant: "default", size: "lg" }),
+                            "w-full sm:w-auto h-11 rounded-full px-8 shadow-lg shadow-primary/25 gap-2 cursor-pointer"
+                            )}
                         >
-                            <a href="#projects">
-                                <span>{t.primaryCta}</span>
-                                {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
-                            </a>
-                        </Button>
+                            <span>{t.primaryCta}</span>
+                            {isRtl ? (
+                            <ArrowLeft className="w-4 h-4 shrink-0" />
+                            ) : (
+                            <ArrowRight className="w-4 h-4 shrink-0" />
+                            )}
+                        </a>
 
-                        <Button 
-                            asChild 
-                            variant="outline" 
-                            size="lg" 
-                            className="w-full sm:w-auto rounded-full px-8 gap-2 bg-background/80 backdrop-blur-sm cursor-pointer"
+                        <a
+                            href="#contact"
+                            className={cn(
+                            buttonVariants({ variant: "outline", size: "lg" }),
+                            "w-full sm:w-auto h-11 rounded-full px-8 gap-2 bg-background/80 backdrop-blur-sm cursor-pointer"
+                            )}
                         >
-                            <a href="#contact">
-                                <Sparkles className="w-4 h-4 text-primary" />
-                                <span>{t.secondaryCta}</span>
-                            </a>
-                        </Button>
+                            <Sparkles className="w-4 h-4 text-primary shrink-0" />
+                            <span>{t.secondaryCta}</span>
+                        </a>
 
-                        <Button 
-                            asChild 
-                            variant="outline"
-                            size="lg" 
-                            className="w-full sm:w-auto rounded-full px-8 gap-2 bg-background/80 backdrop-blur-sm cursor-pointer"
+                        <a
+                            href={cvHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(
+                            buttonVariants({ variant: "outline", size: "lg" }),
+                            "w-full sm:w-auto h-11 rounded-full px-8 gap-2 bg-background/80 backdrop-blur-sm cursor-pointer"
+                            )}
                         >
-                            <a href={cvHref}>
-                                <Download className="w-4 h-4 text-primary" />
-                                <span>{t.thirdCv}</span>
-                            </a>
-                        </Button>
+                            <Download className="w-4 h-4 text-primary shrink-0" />
+                            <span>{t.thirdCv}</span>
+                        </a>
                     </div>
                 </MotionWrapper>
             </div>
